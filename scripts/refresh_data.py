@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh all three bundled data files for the market-party-cards skill.
+"""Refresh all three bundled data files for the nova-island-cards skill.
 
 Sources (all publicly reachable, no auth needed):
   - novadex        <- https://novadex.azurewebsites.net/data/cardData.json
@@ -29,7 +29,7 @@ SOURCES = [
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "market-party-cards-skill/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "nova-island-cards-skill/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
 

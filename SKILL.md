@@ -1,17 +1,17 @@
 ---
-name: market-party-cards
-description: Answer any question about cards in the Market Party / Nova Island / Daily Challenge Tool game — current stats (class, type, cost, health, description), abilities and keywords, individual card history (when a card was added, every balance change since), pack/expansion info, flavor text and lore, and cross-card filtering (list all cost-2 Moxie friends, show every Boom Superpower, etc.). Use this whenever the user mentions a specific card by name (e.g. "Bloom Cat", "Cannon", "Time Gate"), asks about card costs, classes (Boom, Cosmic, Cyber, Distortion, Energy, Floral, Magic, Moxie), types (Friend, Power, Superpower), asks "which cards..." / "what does X do" / "when did X change" / "when was X added", references decks, packs (Greenhouse, etc.), or otherwise discusses Market Party gameplay. Also triggers for balance / meta / buff / nerf questions in a Market Party context and for questions about the Daily Challenge Tool. Trigger even when the user doesn't spell out that they're talking about Market Party — the specific card names or class names alone are enough context.
+name: nova-island-cards
+description: Answer any question about cards in the Nova Island / Daily Challenge Tool game — current stats (class, type, cost, health, description), abilities and keywords, individual card history (when a card was added, every balance change since), pack/expansion info, flavor text and lore, and cross-card filtering (list all cost-2 Moxie friends, show every Boom Superpower, etc.). Use this whenever the user mentions a specific card by name (e.g. "Bloom Cat", "Cannon", "Time Gate"), asks about card costs, classes (Boom, Cosmic, Cyber, Distortion, Energy, Floral, Magic, Moxie), types (Friend, Power, Superpower), asks "which cards..." / "what does X do" / "when did X change" / "when was X added", references decks, packs (Greenhouse, etc.), or otherwise discusses Nova Island gameplay. Also triggers for balance / meta / buff / nerf questions in a Nova Island context and for questions about the Daily Challenge Tool. Trigger even when the user doesn't spell out that they're talking about Nova Island — the specific card names or class names alone are enough context.
 ---
 
-# Market Party card knowledge
+# Nova Island card knowledge
 
-This skill answers questions about the Market Party (Nova Island) card game by reading local JSON files. Three data sources are available; use the one best suited to the question.
+This skill answers questions about the Nova Island card game by reading local JSON files. Three data sources are available; use the one best suited to the question.
 
 ## Data sources
 
 ### 1. Novadex snapshot (rich, with history) — primary source
 
-Path: `~/.claude/skills/market-party-cards/data/cardData.json`
+Path: `~/.claude/skills/nova-island-cards/data/cardData.json`
 
 A local cache of `https://novadex.azurewebsites.net/data/cardData.json`. **1605 entries covering 200 unique cards**, one entry per historical version of each card. Each entry has:
 
@@ -32,13 +32,13 @@ A local cache of `https://novadex.azurewebsites.net/data/cardData.json`. **1605 
 
 **Refreshing**: this cache is static. To pull the latest data (after a balance patch, for example):
 ```bash
-python3 ~/.claude/skills/market-party-cards/scripts/refresh_data.py
+python3 ~/.claude/skills/nova-island-cards/scripts/refresh_data.py
 ```
 The script refreshes ALL three bundled data files (novadex + tidy list + rich reference) and reports what changed.
 
 ### 2. Balance Change Tool tidy list (bundled)
 
-Path: `~/.claude/skills/market-party-cards/data/cards.json`
+Path: `~/.claude/skills/nova-island-cards/data/cards.json`
 
 Structure: `[{name, class, type, cost}]` with class/type as human-readable strings (Boom / Cosmic / Cyber / Distortion / Energy / Floral / Magic / Moxie, and Friend / Power / Superpower). **200 cards** — the canonical existence list, hand-maintained.
 
@@ -48,7 +48,7 @@ Structure: `[{name, class, type, cost}]` with class/type as human-readable strin
 
 ### 3. Daily Challenge Tool rich data (bundled)
 
-Path: `~/.claude/skills/market-party-cards/data/card-data-reference.json`
+Path: `~/.claude/skills/nova-island-cards/data/card-data-reference.json`
 
 Rich card data used by the Daily Challenge Tool: `{id, name, canonicalName, description (HTML-ish with <b> tags), cardTypeId, cardClassId, cost, startingHealth, abilities [array of structured ability objects], playableSlotFiltersInclusive/Exclusive}`. **153 cards — missing all Superpowers.**
 
@@ -75,7 +75,7 @@ Load the Novadex snapshot and find the CURRENT version (the one without `end`):
 
 ```python
 import json
-nx = json.load(open('/Users/danperper/.claude/skills/market-party-cards/data/cardData.json'))
+nx = json.load(open('/Users/danperper/.claude/skills/nova-island-cards/data/cardData.json'))
 current = [c for c in nx if c['name'].lower() == 'bloom cat' and 'end' not in c][0]
 # current has description, cost, health, pack, tags, flavor, note1, note2, etc.
 ```
@@ -148,7 +148,7 @@ If the user pastes numeric card IDs, only `card-data-reference.json` has the id�
 
 ```python
 import os
-here = os.path.expanduser('~/.claude/skills/market-party-cards/data')
+here = os.path.expanduser('~/.claude/skills/nova-island-cards/data')
 rich = json.load(open(f'{here}/card-data-reference.json'))
 id_to_name = {c['id']: c['name'] for c in rich}
 # Then look up class/type/cost from Novadex or the tidy list.

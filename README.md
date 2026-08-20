@@ -1,6 +1,6 @@
-# market-party-cards
+# nova-island-cards
 
-A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that gives Claude full knowledge of the Market Party / Nova Island card game — every card's current stats and abilities, every historical version and balance change, pack info, tags, flavor text, and cross-card filtering.
+A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that gives Claude full knowledge of the Nova Island card game — every card's current stats and abilities, every historical version and balance change, pack info, tags, flavor text, and cross-card filtering.
 
 Once installed, ask Claude things like:
 
@@ -17,7 +17,7 @@ Once installed, ask Claude things like:
 2. Copy the whole folder into your Claude skills directory:
 
    ```sh
-   cp -r market-party-cards ~/.claude/skills/
+   cp -r nova-island-cards ~/.claude/skills/
    ```
 
 3. Restart Claude Code (or open a new session). The skill loads automatically.
@@ -27,7 +27,7 @@ That's it. No configuration — the three data snapshots are bundled inside `dat
 ## What's included
 
 ```
-market-party-cards/
+nova-island-cards/
 ├── SKILL.md                            # Skill instructions (what Claude reads)
 ├── README.md                           # This file
 ├── data/
@@ -43,7 +43,7 @@ market-party-cards/
 The bundled data files are **snapshots**. When the game ships a new balance patch or adds cards, run:
 
 ```sh
-python3 ~/.claude/skills/market-party-cards/scripts/refresh_data.py
+python3 ~/.claude/skills/nova-island-cards/scripts/refresh_data.py
 ```
 
 That refreshes:
@@ -59,7 +59,7 @@ It prints a short diff showing which cards were added / removed / had version ch
 If you notice the skill needs updating (new card mechanic, new pack, mistake in the SKILL.md instructions), open a PR against this repo. Once merged, teammates pull the update:
 
 ```sh
-cd /path/to/market-party-cards && git pull
+cd /path/to/nova-island-cards && git pull
 ```
 
 then restart Claude to pick up the new SKILL.md.
